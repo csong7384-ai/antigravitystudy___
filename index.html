@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>KU BAPYAK · 고려대 밥약 플랫폼</title>
+<meta name="description" content="고려대학교 선후배 밥약을 신청부터 식당 추천, 캘린더까지 한 곳에서." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#F4F5FB;
+    --surface:#FFFFFF;
+    --surface-2:#FAFBFF;
+    --ink:#1A1C2E;
+    --muted:#6B7185;
+    --faint:#9AA0B4;
+    --line:#E7E9F2;
+    --line-2:#EEF0F7;
+    --brand:#5847EB;
+    --brand-deep:#3F30C9;
+    --brand-soft:#EEEBFE;
+    --brand-tint:#F3F1FE;
+    --warm:#FF7A45;
+    --warm-soft:#FFEDE4;
+    --good:#30A46C;
+    --bad:#E5484D;
+    --warn:#F5A524;
+    --shadow-sm:0 1px 2px rgba(26,28,46,.05), 0 1px 3px rgba(26,28,46,.04);
+    --shadow:0 8px 24px -10px rgba(45,40,90,.18);
+    --shadow-lg:0 24px 60px -22px rgba(45,40,90,.28);
+    --r-lg:22px;
+    --r:16px;
+    --r-sm:11px;
+    --cat-han:#E5484D;
+    --cat-jung:#F5A524;
+    --cat-il:#3E63DD;
+    --cat-yang:#30A46C;
+    --cat-bun:#E54666;
+    --cat-cafe:#8E4EC6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);
+    -webkit-font-smoothing:antialiased;line-height:1.5;
+    letter-spacing:-0.01em;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--brand);color:#fff}
+  .mono{font-family:"Space Grotesk",sans-serif}
+  .hide{display:none !important}
+
+  /* ---------- Auth screens (P-01/02/03) ---------- */
+  .auth{min-height:100dvh;display:grid;place-items:center;padding:28px 18px;
+    background:
+      radial-gradient(900px 500px at 85% -10%, #EAE6FF 0%, transparent 55%),
+      radial-gradient(700px 480px at -10% 110%, #FFE9DE 0%, transparent 50%),
+      var(--bg);}
+  .auth-card{width:100%;max-width:430px;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--shadow-lg);padding:38px 34px;}
+  .brand-row{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:6px}
+  .brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--brand),#7A6BF2);color:#fff;font-size:19px;
+    box-shadow:0 6px 14px -4px rgba(88,71,235,.6)}
+  .brand-name{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.04em;font-size:15px}
+  .brand-name b{color:var(--brand)}
+  .auth h1{font-size:27px;font-weight:800;text-align:center;margin:18px 0 4px}
+  .auth .sub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 26px}
+  .field{margin-bottom:17px}
+  .field > label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+  .ctrl{width:100%;height:52px;padding:0 16px;border:1.5px solid var(--line);
+    border-radius:14px;background:var(--surface-2);font-size:15px;transition:.16s;outline:none}
+  textarea.ctrl{height:auto;padding:13px 16px;resize:vertical;min-height:84px;line-height:1.5}
+  select.ctrl{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236B7185' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:42px}
+  .ctrl:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px var(--brand-tint)}
+  .ctrl::placeholder{color:var(--faint)}
+  .hint{font-size:12.5px;color:var(--faint);margin-top:7px}
+  .hint.ok{color:var(--good)}
+  .hint.err{color:var(--bad)}
+  .btn{width:100%;height:54px;border-radius:14px;background:var(--brand);color:#fff;
+    font-weight:700;font-size:16px;transition:.16s;box-shadow:0 10px 22px -10px rgba(88,71,235,.7)}
+  .btn:hover{background:var(--brand-deep)}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:var(--brand-soft);color:var(--brand-deep);box-shadow:none}
+  .btn.ghost:hover{background:#E4DEFD}
+  .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+  .btn.line:hover{border-color:var(--brand);color:var(--brand-deep)}
+  .btn.sm{height:42px;font-size:14px;border-radius:11px;width:auto;padding:0 18px}
+  .btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
+  .btn.warm{background:var(--warm);box-shadow:0 10px 22px -10px rgba(255,122,69,.7)}
+  .btn.warm:hover{filter:brightness(.96)}
+  .checkrow{display:flex;align-items:center;gap:9px;margin:2px 0 20px;font-size:14px;color:var(--muted)}
+  .checkrow input{width:18px;height:18px;accent-color:var(--brand)}
+  .auth-foot{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+  .auth-foot a{color:var(--brand);font-weight:700}
+  .demo-tip{margin-top:18px;background:var(--surface-2);border:1px dashed var(--line);
+    border-radius:12px;padding:11px 14px;font-size:12.5px;color:var(--muted);text-align:center}
+  .demo-tip b{color:var(--brand-deep)}
+
+  /* landing hero */
+  .land{max-width:430px;width:100%}
+  .land .hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--shadow-lg);overflow:hidden}
+  .hero-top{padding:34px 32px 26px;background:
+      radial-gradient(420px 220px at 90% 0%, #EFEBFF 0%, transparent 70%),var(--surface)}
+  .hero-kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;
+    color:var(--brand-deep);background:var(--brand-soft);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  .hero h1{font-size:30px;line-height:1.22;font-weight:800;margin:0 0 12px;letter-spacing:-0.02em}
+  .hero h1 .pt{color:var(--brand)}
+  .hero p{color:var(--muted);font-size:15px;margin:0}
+  .hero-art{display:flex;gap:10px;padding:6px 32px 4px;flex-wrap:wrap}
+  .chipbig{flex:1;min-width:96px;background:var(--surface-2);border:1px solid var(--line-2);
+    border-radius:14px;padding:13px;text-align:center}
+  .chipbig .e{font-size:22px}
+  .chipbig .t{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px}
+  .hero-cta{padding:22px 32px 30px;display:grid;gap:10px}
+
+  /* ---------- App shell ---------- */
+  .app{min-height:100dvh;display:grid;grid-template-columns:248px 1fr}
+  .side{position:sticky;top:0;height:100dvh;background:var(--surface);border-right:1px solid var(--line);
+    display:flex;flex-direction:column;padding:20px 16px}
+  .side .logo{display:flex;align-items:center;gap:10px;padding:8px 8px 18px}
+  .side .logo .brand-name{font-size:16px}
+  .nav{display:flex;flex-direction:column;gap:3px;flex:1}
+  .nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;
+    color:var(--muted);font-weight:600;font-size:14.5px;transition:.13s;position:relative}
+  .nav a svg{width:20px;height:20px;flex:none;stroke-width:2}
+  .nav a:hover{background:var(--surface-2);color:var(--ink)}
+  .nav a.on{background:var(--brand-soft);color:var(--brand-deep)}
+  .nav a .badge{margin-left:auto;background:var(--warm);color:#fff;font-size:11px;font-weight:700;
+    min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+  .side .me{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;gap:11px}
+  .avatar{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--brand),#8B7DF5);
+    color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+  .me .who{min-width:0}
+  .me .who .n{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .me .who .r{font-size:12px;color:var(--faint)}
+  .me .out{margin-left:auto;color:var(--faint);padding:6px;border-radius:8px}
+  .me .out:hover{background:var(--surface-2);color:var(--bad)}
+
+  .main{min-width:0;padding:30px 36px 90px}
+  .topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+  .topbar h2{font-size:24px;font-weight:800;margin:0;letter-spacing:-0.02em}
+  .topbar .crumb{font-size:13px;color:var(--faint);font-weight:600;margin-bottom:4px}
+
+  /* mobile top + bottom nav */
+  .mtop{display:none}
+  .tabbar{display:none}
+
+  /* ---------- cards / generic ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+  .pad{padding:20px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .sec-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;
+    letter-spacing:.06em;margin:0 0 13px;display:flex;align-items:center;gap:8px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
+    padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line-2)}
+  .pill.brand{background:var(--brand-soft);color:var(--brand-deep);border-color:transparent}
+  .pill.warm{background:var(--warm-soft);color:#C2410C;border-color:transparent}
+  .pill.good{background:#E7F6EE;color:#1B7A4B;border-color:transparent}
+  .pill.bad{background:#FCEBEC;color:#C13438;border-color:transparent}
+  .pill.warn{background:#FEF3D9;color:#9A6700;border-color:transparent}
+  .star{color:var(--warm);font-weight:700}
+  .muted{color:var(--muted)}
+  .right{margin-left:auto}
+  .row{display:flex;align-items:center;gap:10px}
+  .stack{display:flex;flex-direction:column;gap:14px}
+
+  /* dashboard D-day signature */
+  .dday{position:relative;overflow:hidden;border-radius:var(--r-lg);color:#fff;padding:26px 28px;
+    background:linear-gradient(135deg,#5847EB 0%,#6E5BF2 48%,#8A6BF0 100%);
+    box-shadow:var(--shadow);}
+  .dday::after{content:"🍚";position:absolute;right:-10px;bottom:-26px;font-size:150px;opacity:.14;transform:rotate(-12deg)}
+  .dday .k{font-size:13px;font-weight:700;opacity:.85;letter-spacing:.03em}
+  .dday .big{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:52px;line-height:1;margin:8px 0 10px}
+  .dday .meta{font-size:16px;font-weight:600}
+  .dday .meta b{font-weight:700}
+  .dday .when{font-size:13.5px;opacity:.9;margin-top:4px}
+  .dday.empty{background:linear-gradient(135deg,#9AA0B4,#B4B9C8)}
+  .dday.empty::after{opacity:.18}
+
+  .stat{padding:18px 20px}
+  .stat .v{font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:700;line-height:1}
+  .stat .l{font-size:13px;color:var(--muted);font-weight:600;margin-top:6px}
+  .stat .v.warm{color:var(--warm)} .stat .v.brand{color:var(--brand)}
+
+  .quick{display:flex;gap:10px;flex-wrap:wrap}
+  .quick button{display:flex;align-items:center;gap:9px;padding:12px 16px;border-radius:13px;
+    background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:14px;box-shadow:var(--shadow-sm)}
+  .quick button:hover{border-color:var(--brand);color:var(--brand-deep)}
+  .quick button .e{font-size:17px}
+
+  .listitem{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line-2)}
+  .listitem:last-child{border-bottom:none}
+  .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none;background:var(--surface-2)}
+  .ic.brand{background:var(--brand-soft)} .ic.warm{background:var(--warm-soft)}
+  .li-main{min-width:0;flex:1}
+  .li-main .t{font-weight:700;font-size:14.5px}
+  .li-main .s{font-size:13px;color:var(--muted);margin-top:2px}
+  .empty-state{text-align:center;padding:44px 20px;color:var(--muted)}
+  .empty-state .e{font-size:40px;margin-bottom:10px}
+  .empty-state .t{font-weight:700;color:var(--ink);margin-bottom:4px}
+
+  /* search / senior cards */
+  .searchbar{display:flex;gap:10px;margin-bottom:18px}
+  .searchbar .ctrl{flex:1}
+  .senior{display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer;transition:.13s}
+  .senior:hover{border-color:var(--brand);box-shadow:var(--shadow)}
+  .senior .av{width:46px;height:46px;border-radius:13px;flex:none}
+  .senior .nm{font-weight:700}
+  .senior .dp{font-size:13px;color:var(--muted);margin-top:2px}
+
+  /* restaurant cards */
+  .restcard{overflow:hidden;cursor:pointer;transition:.14s;display:flex;flex-direction:column}
+  .restcard:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .restthumb{height:118px;display:grid;place-items:center;font-size:46px;position:relative}
+  .restcard .rb{padding:14px 15px 16px}
+  .restcard .rn{font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:7px}
+  .restcard .rmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;font-size:12.5px;color:var(--muted)}
+  .restcard .rmeta span{display:inline-flex;align-items:center;gap:4px}
+  .cat-tag{position:absolute;top:10px;left:10px;color:#fff;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px}
+
+  .filterbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .fchip{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;
+    font-size:13px;font-weight:600;color:var(--muted);transition:.12s}
+  .fchip:hover{border-color:var(--brand)}
+  .fchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+  /* map */
+  .mapwrap{position:relative;height:460px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
+    background:
+      linear-gradient(0deg, rgba(88,71,235,.04), rgba(88,71,235,.04)),
+      repeating-linear-gradient(0deg,transparent 0 38px,rgba(120,126,150,.07) 38px 39px),
+      repeating-linear-gradient(90deg,transparent 0 38px,rgba(120,126,150,.07) 38px 39px),
+      #EEF1F8;}
+  .road{position:absolute;background:#fff;box-shadow:0 0 0 1px var(--line-2)}
+  .road.h{height:18px;left:0;right:0} .road.v{width:18px;top:0;bottom:0}
+  .campus{position:absolute;border-radius:14px;background:linear-gradient(135deg,#E7E3FB,#DAD3F7);
+    border:1.5px dashed #B7AEEA;display:grid;place-items:center;color:#5B4FC6;font-weight:800;font-size:13px;text-align:center}
+  .marker{position:absolute;transform:translate(-50%,-100%);cursor:pointer;z-index:2;transition:.12s}
+  .marker:hover{z-index:5;transform:translate(-50%,-100%) scale(1.12)}
+  .pin{width:30px;height:30px;border-radius:50% 50% 50% 2px;transform:rotate(45deg);
+    box-shadow:0 4px 10px rgba(0,0,0,.25);display:grid;place-items:center}
+  .pin span{transform:rotate(-45deg);font-size:14px}
+  .marker.me .pin{background:#1A1C2E !important;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(26,28,46,.35)}50%{box-shadow:0 0 0 10px rgba(26,28,46,0)}}
+  .mappop{position:absolute;transform:translate(-50%,calc(-100% - 40px));z-index:9;background:#fff;
+    border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow-lg);padding:12px 14px;width:200px}
+  .mappop .pn{font-weight:700;font-size:14px}
+  .mappop .pm{font-size:12.5px;color:var(--muted);margin:3px 0 9px}
+  .map-tools{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:8px;z-index:6}
+  .map-tools button{width:40px;height:40px;border-radius:11px;background:#fff;border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);display:grid;place-items:center;font-size:18px}
+  .map-tools button:hover{border-color:var(--brand)}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .ldot{width:11px;height:11px;border-radius:50%}
+
+  /* calendar */
+  .cal-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .cal-head .mtitle{font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:700}
+  .cal-nav{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:18px}
+  .cal-nav:hover{border-color:var(--brand)}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal-dow{text-align:center;font-size:12px;font-weight:700;color:var(--faint);padding:6px 0}
+  .cal-cell{min-height:88px;border:1px solid var(--line-2);border-radius:12px;padding:7px;background:#fff;transition:.12s}
+  .cal-cell.out{background:var(--surface-2);opacity:.55}
+  .cal-cell.today{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-tint)}
+  .cal-cell .dn{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .cal-cell.today .dn{color:var(--brand-deep)}
+  .cal-ev{margin-top:5px;font-size:11px;font-weight:700;padding:4px 6px;border-radius:7px;cursor:pointer;
+    background:var(--brand-soft);color:var(--brand-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal-ev.warm{background:var(--warm-soft);color:#C2410C}
+  .cal-ev.pend{background:#FEF3D9;color:#9A6700}
+  .cal-ev.pers{background:#E9EDF5;color:#475066}
+
+  /* tabs */
+  .tabs{display:flex;gap:6px;background:var(--surface-2);padding:5px;border-radius:13px;margin-bottom:18px;border:1px solid var(--line-2)}
+  .tabs button{flex:1;padding:10px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
+  .tabs button.on{background:#fff;color:var(--brand-deep);box-shadow:var(--shadow-sm)}
+
+  /* modal */
+  .scrim{position:fixed;inset:0;background:rgba(20,18,40,.46);backdrop-filter:blur(3px);
+    display:grid;place-items:center;padding:20px;z-index:50;animation:fade .15s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal{background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);
+    width:100%;max-width:480px;max-height:90dvh;overflow:auto;animation:pop .18s ease}
+  @keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 0}
+  .modal-head h3{margin:0;font-size:19px;font-weight:800}
+  .modal-x{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:20px}
+  .modal-x:hover{background:var(--surface-2)}
+  .modal-body{padding:18px 22px 22px}
+
+  /* toast */
+  .toast-wrap{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:8px;align-items:center}
+  .toast{background:#1A1C2E;color:#fff;padding:13px 20px;border-radius:13px;font-weight:600;font-size:14px;
+    box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:9px;animation:up .2s ease}
+  @keyframes up{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+
+  /* date pick chips */
+  .datepick{display:flex;flex-wrap:wrap;gap:8px}
+  .dcell{min-width:54px;padding:9px 6px;border-radius:11px;border:1.5px solid var(--line);text-align:center;background:#fff;transition:.12s}
+  .dcell:hover{border-color:var(--brand)}
+  .dcell.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .dcell .dw{font-size:11px;opacity:.7;font-weight:600}
+  .dcell .dd{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:17px}
+
+  .stars-input span{font-size:26px;cursor:pointer;color:var(--line);transition:.1s}
+  .stars-input span.on{color:var(--warm)}
+
+  @media (max-width:920px){
+    .app{grid-template-columns:1fr}
+    .side{display:none}
+    .mtop{display:flex;position:sticky;top:0;z-index:20;align-items:center;gap:12px;
+      padding:13px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .mtop .logo{display:flex;align-items:center;gap:9px}
+    .mtop .av{margin-left:auto}
+    .main{padding:18px 16px 96px}
+    .topbar h2{font-size:21px}
+    .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.92);
+      backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+    .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;
+      color:var(--faint);font-size:10.5px;font-weight:700;position:relative}
+    .tabbar a svg{width:22px;height:22px;stroke-width:2}
+    .tabbar a.on{color:var(--brand)}
+    .tabbar a .badge{position:absolute;top:-1px;right:18px;background:var(--warm);color:#fff;font-size:9px;
+      min-width:15px;height:15px;border-radius:999px;display:grid;place-items:center;padding:0 3px;font-weight:700}
+    .g3{grid-template-columns:repeat(2,1fr)}
+    .dday .big{font-size:44px}
+    .calgrid{gap:3px}.cal-cell{min-height:58px;padding:4px;border-radius:8px}
+    .cal-ev{font-size:9px;padding:2px 4px}
+  }
+  @media (max-width:540px){
+    .g2,.g3{grid-template-columns:1fr}
+    .restgrid{grid-template-columns:repeat(2,1fr) !important;gap:11px !important}
+    .restthumb{height:92px;font-size:36px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+  :focus-visible{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="modal-root"></div>
+<div class="toast-wrap" id="toast-root"></div>
+
+<script>
+/* =========================================================================
+   KU BAPYAK — 고려대 밥약 관리 (프론트엔드 프로토타입 / 목업 데이터)
+   단일 파일 SPA · GitHub Pages 정적 배포용
+   ========================================================================= */
+
+/* ---------- icons (lucide-style inline) ---------- */
+const I = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  bell:'<path d="M6 9a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/><path d="M10.5 21a1.5 1.5 0 0 0 3 0"/>',
+  utensils:'<path d="M3 2v7c0 1 1 2 2 2s2-1 2-2V2"/><path d="M5 11v11"/><path d="M19 2c-2 0-3 2-3 5s1 4 3 4v11"/>',
+  map:'<path d="m9 5-6 2v14l6-2 6 2 6-2V5l-6 2-6-2Z"/><path d="M9 5v14M15 7v14"/>',
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3.5-6 7-6s7 2 7 6"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pin:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+  star:'<path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9Z"/>',
+};
+const icon=(name,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${I[name]||''}</svg>`;
+
+/* ---------- safe storage (works on GitHub Pages; degrades in sandbox) ---- */
+const Store={
+  get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+
+/* ---------- seed data ---------- */
+const COLLEGES=['문과대학','경영대학','정경대학','이과대학','공과대학','의과대학','사범대학','생명과학대학','정보대학','자유전공학부','디자인조형학부','국제대학'];
+const CATS=[
+  {id:'한식',emoji:'🍚',color:'var(--cat-han)'},
+  {id:'중식',emoji:'🥟',color:'var(--cat-jung)'},
+  {id:'일식',emoji:'🍣',color:'var(--cat-il)'},
+  {id:'양식',emoji:'🍝',color:'var(--cat-yang)'},
+  {id:'분식',emoji:'🍢',color:'var(--cat-bun)'},
+  {id:'카페',emoji:'☕',color:'var(--cat-cafe)'},
+];
+const catOf=id=>CATS.find(c=>c.id===id)||CATS[0];
+
+const REST=[
+  {id:'r1',name:'안암동 돼지갈비',cat:'한식',price:'1~2만원',rating:4.7,dist:6,budget:2,mood:'활기찬',x:34,y:30,hours:'11:00 - 22:00',tel:'02-921-0001',menu:'돼지갈비 / 냉면 / 된장찌개'},
+  {id:'r2',name:'고대 황소곱창',cat:'한식',price:'2만원 이상',rating:4.5,dist:9,budget:3,mood:'활기찬',x:62,y:24,hours:'16:00 - 24:00',tel:'02-921-0002',menu:'한우곱창 / 막창 / 볶음밥'},
+  {id:'r3',name:'참살이 마라탕',cat:'중식',price:'1만원 이하',rating:4.3,dist:5,budget:1,mood:'무관',x:48,y:55,hours:'11:00 - 21:30',tel:'02-921-0003',menu:'마라탕 / 마라샹궈 / 꿔바로우'},
+  {id:'r4',name:'스시 안암',cat:'일식',price:'2만원 이상',rating:4.8,dist:11,budget:3,mood:'조용한 대화',x:72,y:60,hours:'11:30 - 21:00',tel:'02-921-0004',menu:'오마카세 / 초밥세트 / 우동'},
+  {id:'r5',name:'개운 라멘집',cat:'일식',price:'1~2만원',rating:4.4,dist:8,budget:2,mood:'조용한 대화',x:24,y:62,hours:'11:00 - 21:00',tel:'02-921-0005',menu:'돈코츠라멘 / 츠케멘 / 가라아게'},
+  {id:'r6',name:'호랑이 파스타',cat:'양식',price:'1~2만원',rating:4.6,dist:7,budget:2,mood:'프라이빗 룸',x:55,y:42,hours:'11:30 - 22:00',tel:'02-921-0006',menu:'트러플파스타 / 스테이크 / 리조또'},
+  {id:'r7',name:'안암 분식왕',cat:'분식',price:'1만원 이하',rating:4.2,dist:4,budget:1,mood:'무관',x:40,y:44,hours:'10:30 - 21:00',tel:'02-921-0007',menu:'떡볶이 / 순대 / 모둠튀김'},
+  {id:'r8',name:'참살이 떡볶이',cat:'분식',price:'1만원 이하',rating:4.1,dist:6,budget:1,mood:'활기찬',x:30,y:48,hours:'11:00 - 22:30',tel:'02-921-0008',menu:'국물떡볶이 / 로제떡볶이 / 김밥'},
+  {id:'r9',name:'타이거 카페',cat:'카페',price:'1만원 이하',rating:4.5,dist:3,budget:1,mood:'조용한 대화',x:50,y:34,hours:'09:00 - 23:00',tel:'02-921-0009',menu:'아메리카노 / 흑임자라떼 / 크로플'},
+  {id:'r10',name:'정문 양꼬치',cat:'중식',price:'1~2만원',rating:4.4,dist:10,budget:2,mood:'활기찬',x:68,y:46,hours:'16:00 - 24:00',tel:'02-921-0010',menu:'양꼬치 / 꿔바로우 / 칭따오'},
+  {id:'r11',name:'안암 우삼겹',cat:'한식',price:'1~2만원',rating:4.3,dist:8,budget:2,mood:'프라이빗 룸',x:44,y:68,hours:'11:30 - 22:00',tel:'02-921-0011',menu:'우삼겹덮밥 / 차돌된장 / 비빔밥'},
+  {id:'r12',name:'브런치 라이브러리',cat:'양식',price:'1~2만원',rating:4.6,dist:12,budget:2,mood:'조용한 대화',x:60,y:70,hours:'10:00 - 21:00',tel:'02-921-0012',menu:'에그베네딕트 / 팬케이크 / 샐러드'},
+];
+
+const SENIORS=[
+  {id:'s1',name:'김도윤',dept:'불어불문학과',college:'문과대학',year:'20',count:14,rating:4.8},
+  {id:'s2',name:'이서연',dept:'경영학과',college:'경영대학',year:'19',count:9,rating:4.9},
+  {id:'s3',name:'박지호',dept:'컴퓨터학과',college:'정보대학',year:'20',count:21,rating:4.6},
+  {id:'s4',name:'최유진',dept:'미디어학부',college:'미디어학부',year:'21',count:6,rating:4.7},
+  {id:'s5',name:'정민재',dept:'행정학과',college:'정경대학',year:'19',count:12,rating:4.5},
+  {id:'s6',name:'한소희',dept:'생명과학부',college:'생명과학대학',year:'20',count:8,rating:4.9},
+];
+
+function ymd(d){return d.toISOString().slice(0,10)}
+function addDays(n){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d}
+
+/* default app state (seeded for demo) */
+function seedState(){
+  return {
+    user:null,      // 회원가입 전에는 로그인된 사용자 없음
+    account:null,   // 가입 시 {studentId, password} 저장 → 로그인 검증에 사용
+    appts:[
+      {id:'a1',withName:'김도윤',withRole:'선배',cat:'한식',rest:'안암동 돼지갈비',date:ymd(addDays(1)),time:'12:00',status:'확정',myRole:'후배'},
+      {id:'a2',withName:'최유진',withRole:'선배',cat:'카페',rest:'타이거 카페',date:ymd(addDays(6)),time:'18:30',status:'확정',myRole:'후배'},
+      {id:'a3',withName:'신입생 윤하늘',withRole:'후배',cat:'일식',rest:'개운 라멘집',date:ymd(addDays(9)),time:'19:00',status:'확정',myRole:'선배'},
+    ],
+    requests:[ /* incoming requests where I'm the 선배 */
+      {id:'q1',fromName:'윤하늘',fromDept:'불어불문학과 25학번',dates:[ymd(addDays(3)),ymd(addDays(4))],slot:'점심',cat:'한식',memo:'선배님 학과 생활 여쭤보고 싶어요! 🙇',status:'대기'},
+      {id:'q2',fromName:'강민준',fromDept:'불어불문학과 26학번',dates:[ymd(addDays(5))],slot:'저녁',cat:'무관',memo:'',status:'대기'},
+    ],
+    history:[
+      {id:'h1',withName:'이서연',rest:'호랑이 파스타',date:ymd(addDays(-6)),myRole:'후배',reviewed:false},
+      {id:'h2',withName:'박지호',rest:'고대 황소곱창',date:ymd(addDays(-13)),myRole:'후배',reviewed:true,starGiven:5},
+      {id:'h3',withName:'후배 정우성',rest:'안암 분식왕',date:ymd(addDays(-20)),myRole:'선배',reviewed:true,starGiven:4},
+    ],
+  };
+}
+
+let S = Store.get('ku_bapyak_state_v2', null) || seedState();
+let SESSION = Store.get('ku_bapyak_session_v2', null); // null = logged out
+const save=()=>{Store.set('ku_bapyak_state_v2',S)};
+const saveSession=()=>{Store.set('ku_bapyak_session_v2',SESSION)};
+
+/* ---------- helpers ---------- */
+const $=(s,el=document)=>el.querySelector(s);
+const root=()=>$('#root');
+const mainEl=()=>$('.main'); // freshly created on every render → safe for delegation
+function toast(msg,emoji='✅'){
+  const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${emoji}</span><span>${msg}</span>`;
+  $('#toast-root').appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transition='.3s';setTimeout(()=>t.remove(),300)},2400);
+}
+function openModal(html){
+  const r=$('#modal-root');
+  r.innerHTML=`<div class="scrim" data-close>${html}</div>`;
+  r.querySelector('[data-close]').addEventListener('click',e=>{if(e.target.dataset.close!==undefined)closeModal()});
+}
+function closeModal(){$('#modal-root').innerHTML=''}
+function initials(n){return (n||'?').trim().slice(0,1)}
+function dowKR(d){return ['일','월','화','수','목','금','토'][new Date(d).getDay()]}
+function fmtDate(d){const x=new Date(d);return `${x.getMonth()+1}월 ${x.getDate()}일 (${dowKR(d)})`}
+function dDayNum(d){const t=addDays(0);const diff=Math.round((new Date(d)-t)/86400000);return diff}
+function dDayLabel(n){return n===0?'D-DAY':n>0?'D-'+n:'D+'+Math.abs(n)}
+
+function nextAppt(){
+  const up=S.appts.filter(a=>a.type!=='personal'&&dDayNum(a.date)>=0).sort((a,b)=>new Date(a.date+'T'+a.time)-new Date(b.date+'T'+b.time));
+  return up[0]||null;
+}
+const pendingCount=()=>S.requests.filter(r=>r.status==='대기').length;
+
+/* ============================ ROUTER ============================ */
+const ROUTES=['landing','login','signup','home','request','notifications','restaurants','map','calendar','mypage'];
+const AUTH_FREE=['landing','login','signup'];
+
+function go(route,params){location.hash='#/'+route+(params?'?'+params:'')}
+function currentRoute(){
+  const h=location.hash.replace(/^#\/?/,'').split('?')[0];
+  return ROUTES.includes(h)?h:(SESSION?'home':'landing');
+}
+window.addEventListener('hashchange',render);
+
+function render(){
+  let route=currentRoute();
+  if(!SESSION && !AUTH_FREE.includes(route)){route='login';location.hash='#/login';}
+  if(SESSION && AUTH_FREE.includes(route)){route='home';location.hash='#/home';}
+  closeModal();
+  const views={landing:Landing,login:Login,signup:Signup,home:Home,request:Request,
+    notifications:Notifications,restaurants:Restaurants,map:MapView,calendar:Calendar,mypage:MyPage};
+  if(AUTH_FREE.includes(route)){
+    root().innerHTML=views[route]();
+  }else{
+    root().innerHTML=Shell(route, views[route]());
+  }
+  wire(route);
+  window.scrollTo(0,0);
+}
+
+/* ============================ AUTH VIEWS ============================ */
+function Landing(){
+  return `<div class="auth"><div class="land">
+    <div class="hero">
+      <div class="hero-top">
+        <span class="hero-kicker">🐯 고려대학교 재학생 전용</span>
+        <h1>선배와 후배,<br><span class="pt">밥약</span>을 더 쉽게.</h1>
+        <p>신청부터 식당 추천, 캘린더까지 — 카톡으로 주고받던 밥 약속을 한 곳에서 정리하세요.</p>
+      </div>
+      <div class="hero-art">
+        <div class="chipbig"><div class="e">🍚</div><div class="t">밥약 신청·수락</div></div>
+        <div class="chipbig"><div class="e">📍</div><div class="t">안암 맛집 추천</div></div>
+        <div class="chipbig"><div class="e">📅</div><div class="t">일정 캘린더</div></div>
+      </div>
+      <div class="hero-cta">
+        <button class="btn" data-go="login">로그인</button>
+        <button class="btn ghost" data-go="signup">회원가입</button>
+      </div>
+    </div>
+    <div class="brand-row" style="margin-top:18px;opacity:.7">
+      <div class="brand-name mono">KU&nbsp;<b>BAPYAK</b></div>
+    </div>
+  </div></div>`;
+}
+
+function Login(){
+  return `<div class="auth"><div class="auth-card">
+    <div class="brand-row">
+      <div class="brand-mark">🍚</div>
+      <div class="brand-name mono">KU&nbsp;<b>BAPYAK</b></div>
+    </div>
+    <h1>로그인</h1>
+    <p class="sub">학번과 비밀번호를 입력하세요</p>
+    <div class="field">
+      <label for="li-id">학번</label>
+      <input class="ctrl" id="li-id" inputmode="numeric" maxlength="10" placeholder="학번 (숫자, 최대 10자리)" />
+    </div>
+    <div class="field">
+      <label for="li-pw">비밀번호</label>
+      <input class="ctrl" id="li-pw" type="password" placeholder="비밀번호" />
+    </div>
+    <label class="checkrow"><input type="checkbox" id="li-auto" checked /> 자동 로그인 유지</label>
+    <button class="btn" id="li-go">로그인</button>
+    <div class="auth-foot">계정이 없으신가요? <a data-go="signup">회원가입</a></div>
+  </div></div>`;
+}
+
+function Signup(){
+  return `<div class="auth"><div class="auth-card">
+    <div class="brand-row"><div class="brand-mark">🍚</div><div class="brand-name mono">KU&nbsp;<b>BAPYAK</b></div></div>
+    <h1>회원가입</h1>
+    <p class="sub">고려대학교 구성원만 가입할 수 있어요</p>
+    <div class="field"><label for="su-id">학번</label>
+      <input class="ctrl" id="su-id" inputmode="numeric" maxlength="10" placeholder="숫자, 최대 10자리" />
+      <div class="hint" id="h-id"></div></div>
+    <div class="field"><label for="su-name">이름</label>
+      <input class="ctrl" id="su-name" placeholder="실명" /></div>
+    <div class="field"><label for="su-col">단과대학</label>
+      <input class="ctrl" id="su-col" placeholder="예: 문과대학" /></div>
+    <div class="field"><label for="su-dept">학과</label>
+      <input class="ctrl" id="su-dept" placeholder="예: 불어불문학과" /></div>
+    <div class="field"><label for="su-pw">비밀번호</label>
+      <input class="ctrl" id="su-pw" type="password" placeholder="8자 이상, 영문+숫자" />
+      <div class="hint" id="h-pw">영문과 숫자를 포함해 8자 이상</div></div>
+    <div class="field"><label for="su-pw2">비밀번호 재확인</label>
+      <input class="ctrl" id="su-pw2" type="password" placeholder="비밀번호 재입력" />
+      <div class="hint" id="h-pw2"></div></div>
+    <div class="field"><label>역할 선택</label>
+      <div class="filterbar" id="su-role" style="margin-bottom:0">
+        <button class="fchip on" data-role="후배" type="button">후배</button>
+        <button class="fchip" data-role="선배" type="button">선배</button>
+        <button class="fchip" data-role="둘 다" type="button">둘 다</button>
+      </div></div>
+    <div class="field"><label for="su-email">학교 이메일 인증</label>
+      <div class="row" style="align-items:stretch">
+        <input class="ctrl" id="su-email" style="flex:1" placeholder="아이디@korea.ac.kr" />
+        <button class="btn line sm" id="su-verify" type="button" style="height:52px;flex:none">인증</button>
+      </div>
+      <div class="hint" id="h-email">@korea.ac.kr 도메인만 인증할 수 있어요</div></div>
+    <button class="btn" id="su-go">가입하고 시작하기</button>
+    <div class="auth-foot">이미 계정이 있으신가요? <a data-go="login">로그인</a></div>
+  </div></div>`;
+}
+
+/* ============================ APP SHELL ============================ */
+function navItem(route,active,label,ic,badge){
+  const b=badge?`<span class="badge">${badge}</span>`:'';
+  return `<a data-go="${route}" class="${active===route?'on':''}">${icon(ic)}<span>${label}</span>${b}</a>`;
+}
+function Shell(route,inner){
+  const u=S.user;const pc=pendingCount();
+  const nav=`
+    ${navItem('home',route,'홈','home')}
+    ${navItem('request',route,'밥약 신청','plus')}
+    ${navItem('notifications',route,'알림함','bell',pc||'')}
+    ${navItem('restaurants',route,'식당 추천','utensils')}
+    ${navItem('map',route,'지도','map')}
+    ${navItem('calendar',route,'캘린더','calendar')}
+    ${navItem('mypage',route,'마이페이지','user')}`;
+  const tab=(r,label,ic)=>`<a data-go="${r}" class="${route===r?'on':''}">${icon(ic)}<span>${label}</span>${r==='notifications'&&pc?`<span class="badge">${pc}</span>`:''}</a>`;
+  return `<div class="app">
+    <aside class="side">
+      <div class="logo"><div class="brand-mark">🍚</div><div class="brand-name mono">KU&nbsp;<b>BAPYAK</b></div></div>
+      <nav class="nav">${nav}</nav>
+      <div class="me">
+        <div class="avatar">${initials(u.name)}</div>
+        <div class="who"><div class="n">${u.name}</div><div class="r">${u.dept} · ${u.role}</div></div>
+        <button class="out" id="logout" title="로그아웃">${icon('logout')}</button>
+      </div>
+    </aside>
+    <div>
+      <div class="mtop">
+        <div class="logo"><div class="brand-mark">🍚</div><div class="brand-name mono">KU&nbsp;<b>BAPYAK</b></div></div>
+        <div class="avatar av">${initials(u.name)}</div>
+      </div>
+      <main class="main">${inner}</main>
+    </div>
+    <nav class="tabbar">
+      ${tab('home','홈','home')}${tab('request','신청','plus')}${tab('notifications','알림','bell')}
+      ${tab('restaurants','식당','utensils')}${tab('calendar','캘린더','calendar')}${tab('mypage','MY','user')}
+    </nav>
+  </div>`;
+}
+function head(crumb,title,right=''){
+  return `<div class="topbar"><div><div class="crumb">${crumb}</div><h2>${title}</h2></div>${right}</div>`;
+}
+
+/* ============================ HOME (P-04) ============================ */
+function Home(){
+  const na=nextAppt();const u=S.user;
+  const asJunior=S.appts.filter(a=>a.myRole==='후배').length+S.history.filter(h=>h.myRole==='후배').length;
+  const asSenior=S.appts.filter(a=>a.myRole==='선배').length+S.history.filter(h=>h.myRole==='선배').length;
+  const ddayCard = na ? `
+    <div class="dday">
+      <div class="k">다음 밥약까지</div>
+      <div class="big mono">${dDayLabel(dDayNum(na.date))}</div>
+      <div class="meta"><b>${na.withName}</b> ${na.withRole} · ${na.rest}</div>
+      <div class="when">${fmtDate(na.date)} ${na.time} · ${na.cat}</div>
+    </div>`:`
+    <div class="dday empty">
+      <div class="k">예정된 밥약</div>
+      <div class="big mono">아직 없어요</div>
+      <div class="meta">선배에게 첫 밥약을 신청해 보세요 🍚</div>
+    </div>`;
+
+  const reqList=S.requests.filter(r=>r.status==='대기');
+  const notif = reqList.length? reqList.map(r=>`
+    <div class="listitem">
+      <div class="ic warm">📨</div>
+      <div class="li-main"><div class="t">${r.fromName} 후배의 밥약 신청</div>
+        <div class="s">${r.dates.map(fmtDate).join(', ')} · ${r.slot} · ${r.cat}</div></div>
+      <button class="btn line sm" data-go="notifications">확인</button>
+    </div>`).join('') : `<div class="empty-state"><div class="e">📭</div><div class="t">새 알림이 없어요</div><div>받은 신청이 도착하면 여기 표시돼요</div></div>`;
+
+  return `
+  ${head('홈 대시보드','안녕하세요, '+u.name+'님 👋')}
+  <div class="grid g2" style="margin-bottom:16px">
+    <div>${ddayCard}</div>
+    <div class="grid g2">
+      <div class="card stat"><div class="v brand mono">${asJunior}</div><div class="l">후배로서 밥약</div></div>
+      <div class="card stat"><div class="v warm mono">${asSenior}</div><div class="l">선배로서 밥약</div></div>
+      <div class="card stat"><div class="v mono">${S.appts.filter(a=>a.type!=='personal').length}</div><div class="l">예정된 약속</div></div>
+      <div class="card stat"><div class="v mono">${pendingCount()}</div><div class="l">대기 중 신청</div></div>
+    </div>
+  </div>
+
+  <p class="sec-title">빠른 실행</p>
+  <div class="quick" style="margin-bottom:26px">
+    <button data-go="request"><span class="e">🍚</span> 밥약 신청하기</button>
+    <button data-go="restaurants"><span class="e">🍽️</span> 식당 추천 받기</button>
+    <button data-go="map"><span class="e">📍</span> 주변 지도 보기</button>
+    <button data-go="calendar"><span class="e">📅</span> 내 캘린더</button>
+  </div>
+
+  <p class="sec-title">${icon('bell')} 받은 밥약 신청</p>
+  <div class="card">${notif}</div>`;
+}
+
+/* ============================ REQUEST (P-05) ============================ */
+let reqDraft={senior:null,dates:[],slot:'무관',cat:'무관',rest:'',memo:''};
+function Request(){
+  return `
+  ${head('밥약 신청','선배에게 밥약 신청하기')}
+  <div class="card pad" style="margin-bottom:16px">
+    <p class="sec-title">${icon('search')} 선배 검색</p>
+    <div class="searchbar">
+      <input class="ctrl" id="senior-q" placeholder="이름 또는 학과로 검색 (예: 김도윤, 경영)" />
+      <button class="btn sm" id="senior-search" style="height:52px">검색</button>
+    </div>
+    <div class="grid g2" id="senior-list">${SENIORS.map(seniorCard).join('')}</div>
+  </div>`;
+}
+function seniorCard(s){
+  const c=catOf('한식');
+  return `<div class="card senior" data-senior="${s.id}">
+    <div class="avatar av" style="width:46px;height:46px;border-radius:13px">${initials(s.name)}</div>
+    <div style="flex:1;min-width:0">
+      <div class="nm">${s.name} <span class="muted" style="font-weight:600;font-size:13px">· ${s.year}학번</span></div>
+      <div class="dp">${s.dept}</div>
+      <div class="row" style="margin-top:7px;gap:8px">
+        <span class="pill">🍚 밥약 ${s.count}회</span>
+        <span class="pill warm"><span class="star">★</span> ${s.rating}</span>
+      </div>
+    </div>
+    <button class="btn ghost sm" data-apply="${s.id}">신청</button>
+  </div>`;
+}
+function openRequestForm(s){
+  reqDraft={senior:s,dates:[],slot:'무관',cat:'무관',rest:'',memo:''};
+  const days=[];for(let i=1;i<=10;i++){const d=addDays(i);days.push(d)}
+  const dateChips=days.map(d=>`<button class="dcell" type="button" data-date="${ymd(d)}">
+      <div class="dw">${dowKR(d)}</div><div class="dd mono">${d.getDate()}</div></button>`).join('');
+  const slots=['점심','저녁','무관'].map(x=>`<button class="fchip ${x==='무관'?'on':''}" data-slot="${x}" type="button">${x}</button>`).join('');
+  const cats=['무관',...CATS.map(c=>c.id)].map(x=>`<button class="fchip ${x==='무관'?'on':''}" data-rcat="${x}" type="button">${x}</button>`).join('');
+  openModal(`<div class="modal">
+    <div class="modal-head"><h3>${s.name} 선배에게 밥약 신청</h3><button class="modal-x" data-close>×</button></div>
+    <div class="modal-body">
+      <p class="muted" style="margin:0 0 18px;font-size:13.5px">${s.dept} · ${s.year}학번 · 밥약 ${s.count}회</p>
+      <div class="field"><label>희망 날짜 <span class="muted" style="font-weight:500">(복수 선택 가능)</span></label>
+        <div class="datepick" id="rf-dates">${dateChips}</div></div>
+      <div class="field"><label>희망 시간대</label><div class="filterbar" id="rf-slot" style="margin-bottom:0">${slots}</div></div>
+      <div class="field"><label>희망 식당 카테고리</label><div class="filterbar" id="rf-cat" style="margin-bottom:0">${cats}</div></div>
+      <div class="field"><label for="rf-memo">한마디 메모 <span class="muted" style="font-weight:500">(선택, 최대 100자)</span></label>
+        <textarea class="ctrl" id="rf-memo" maxlength="100" placeholder="선배님께 전할 한마디를 적어주세요"></textarea>
+        <div class="hint" id="rf-memo-c">0 / 100</div></div>
+      <button class="btn" id="rf-send" style="margin-top:6px">신청 전송하기</button>
+    </div></div>`);
+  // wire form
+  $('#rf-dates').addEventListener('click',e=>{const b=e.target.closest('[data-date]');if(!b)return;
+    const d=b.dataset.date;b.classList.toggle('on');
+    if(reqDraft.dates.includes(d))reqDraft.dates=reqDraft.dates.filter(x=>x!==d);else reqDraft.dates.push(d);});
+  $('#rf-slot').addEventListener('click',e=>{const b=e.target.closest('[data-slot]');if(!b)return;
+    $('#rf-slot').querySelectorAll('.fchip').forEach(x=>x.classList.remove('on'));b.classList.add('on');reqDraft.slot=b.dataset.slot;});
+  $('#rf-cat').addEventListener('click',e=>{const b=e.target.closest('[data-rcat]');if(!b)return;
+    $('#rf-cat').querySelectorAll('.fchip').forEach(x=>x.classList.remove('on'));b.classList.add('on');reqDraft.cat=b.dataset.rcat;});
+  $('#rf-memo').addEventListener('input',e=>{$('#rf-memo-c').textContent=`${e.target.value.length} / 100`});
+  $('#rf-send').addEventListener('click',()=>{
+    if(!reqDraft.dates.length){toast('희망 날짜를 한 개 이상 선택해 주세요','📅');return;}
+    closeModal();
+    toast(`${s.name} 선배에게 밥약 신청을 보냈어요!`,'📨');
+    go('home');
+  });
+}
+
+/* ============================ NOTIFICATIONS (P-06) ============================ */
+function Notifications(){
+  const reqs=S.requests;
+  const pending=reqs.filter(r=>r.status==='대기');
+  const done=reqs.filter(r=>r.status!=='대기');
+  const card=r=>{
+    const statusPill=r.status==='대기'?'<span class="pill warn">대기 중</span>'
+      :r.status==='수락'?'<span class="pill good">수락함</span>'
+      :r.status==='거절'?'<span class="pill bad">거절함</span>':'<span class="pill brand">반려(재협의)</span>';
+    const actions=r.status==='대기'?`
+      <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn warm sm" data-accept="${r.id}">수락하고 확정</button>
+        <button class="btn line sm" data-revise="${r.id}">반려</button>
+        <button class="btn line sm" data-reject="${r.id}">거절</button>
+      </div>`:'';
+    return `<div class="card pad">
+      <div class="row">
+        <div class="ic warm">📨</div>
+        <div style="flex:1"><div class="li-main"><div class="t">${r.fromName} 후배</div><div class="s">${r.fromDept}</div></div></div>
+        ${statusPill}
+      </div>
+      <div class="grid g2" style="margin-top:14px;gap:10px">
+        <div class="pill" style="justify-content:flex-start">📅 ${r.dates.map(d=>fmtDate(d)).join(' / ')}</div>
+        <div class="pill" style="justify-content:flex-start">🕐 ${r.slot}</div>
+        <div class="pill" style="justify-content:flex-start">🍽️ ${r.cat}</div>
+        ${r.memo?`<div class="pill" style="justify-content:flex-start">💬 ${r.memo}</div>`:''}
+      </div>
+      ${actions}
+    </div>`;
+  };
+  return `
+  ${head('알림함','받은 밥약 신청')}
+  <p class="sec-title">대기 중 ${pending.length}건</p>
+  <div class="stack" style="margin-bottom:26px">
+    ${pending.length?pending.map(card).join(''):`<div class="card"><div class="empty-state"><div class="e">📭</div><div class="t">대기 중인 신청이 없어요</div><div>후배가 밥약을 신청하면 여기에 표시돼요</div></div></div>`}
+  </div>
+  ${done.length?`<p class="sec-title">처리한 신청</p><div class="stack">${done.map(card).join('')}</div>`:''}`;
+}
+function openAcceptModal(req){
+  const recs=REST.filter(r=>req.cat==='무관'||r.cat===req.cat);
+  const dateOpts=req.dates.map((d,i)=>`<option value="${d}" ${i===0?'selected':''}>${fmtDate(d)}</option>`).join('');
+  const restOpts=recs.map((r,i)=>`<option value="${r.name}" ${i===0?'selected':''}>${r.name} · ${r.cat} · ★${r.rating}</option>`).join('');
+  openModal(`<div class="modal"><div class="modal-head"><h3>밥약 확정하기</h3><button class="modal-x" data-close>×</button></div>
+    <div class="modal-body">
+      <p class="muted" style="margin:0 0 16px;font-size:13.5px">${req.fromName} 후배의 신청을 수락하고 날짜·시간·식당을 확정합니다.</p>
+      <div class="field"><label>확정 날짜</label><select class="ctrl" id="ac-date">${dateOpts}</select></div>
+      <div class="field"><label>시간</label><input class="ctrl" id="ac-time" type="time" value="${req.slot==='저녁'?'18:30':'12:00'}" /></div>
+      <div class="field"><label>식당</label><select class="ctrl" id="ac-rest">${restOpts}</select></div>
+      <button class="btn warm" id="ac-confirm">수락하고 양측 캘린더에 등록</button>
+    </div></div>`);
+  $('#ac-confirm').addEventListener('click',()=>{
+    const date=$('#ac-date').value,time=$('#ac-time').value,rest=$('#ac-rest').value;
+    req.status='수락';
+    S.appts.push({id:'a'+Date.now(),withName:req.fromName,withRole:'후배',cat:req.cat==='무관'?(REST.find(r=>r.name===rest)?.cat||'한식'):req.cat,rest,date,time,status:'확정',myRole:'선배'});
+    save();closeModal();toast(`${req.fromName} 후배와의 밥약이 캘린더에 등록됐어요!`,'🎉');render();
+  });
+}
+
+/* ============================ RESTAURANTS (P-07) ============================ */
+let restFilter={cat:'전체',budget:'전체',mood:'전체',dist:'전체'};
+function Restaurants(){
+  const fbar=(label,key,opts)=>`<div style="margin-bottom:14px"><div class="sec-title" style="margin-bottom:8px">${label}</div>
+    <div class="filterbar" data-fkey="${key}" style="margin-bottom:0">${['전체',...opts].map(o=>`<button class="fchip ${restFilter[key]===o?'on':''}" data-fval="${o}" type="button">${o}</button>`).join('')}</div></div>`;
+  return `
+  ${head('식당 추천','안암동 맛집 추천', `<button class="btn warm sm" id="random-pick" style="align-self:center">🎲 랜덤 추천</button>`)}
+  <div class="card pad" style="margin-bottom:18px">
+    ${fbar('음식 카테고리','cat',CATS.map(c=>c.id))}
+    ${fbar('예산','budget',['1만원 이하','1~2만원','2만원 이상'])}
+    ${fbar('분위기','mood',['조용한 대화','활기찬','프라이빗 룸'])}
+    ${fbar('거리','dist',['도보 5분','도보 10분','도보 15분'])}
+  </div>
+  <div class="grid g3 restgrid" id="rest-grid">${filteredRest().map(restCard).join('')}</div>`;
+}
+function filteredRest(){
+  return REST.filter(r=>{
+    if(restFilter.cat!=='전체'&&r.cat!==restFilter.cat)return false;
+    if(restFilter.budget!=='전체'&&r.price!==restFilter.budget)return false;
+    if(restFilter.mood!=='전체'&&r.mood!==restFilter.mood&&r.mood!=='무관')return false;
+    if(restFilter.dist!=='전체'){const lim=restFilter.dist==='도보 5분'?5:restFilter.dist==='도보 10분'?10:15;if(r.dist>lim)return false;}
+    return true;
+  });
+}
+function restCard(r){
+  const c=catOf(r.cat);
+  return `<div class="card restcard" data-rest="${r.id}">
+    <div class="restthumb" style="background:linear-gradient(135deg,${c.color}22,${c.color}11)">
+      <span class="cat-tag" style="background:${c.color}">${r.cat}</span>${c.emoji}</div>
+    <div class="rb">
+      <div class="rn">${r.name}</div>
+      <div class="rmeta">
+        <span><span class="star">★</span> ${r.rating}</span>
+        <span>📍 도보 ${r.dist}분</span>
+        <span>💰 ${r.price}</span>
+      </div>
+    </div></div>`;
+}
+function openRestModal(r){
+  const c=catOf(r.cat);
+  openModal(`<div class="modal"><div class="modal-head"><h3>${r.name}</h3><button class="modal-x" data-close>×</button></div>
+    <div class="modal-body">
+      <div class="restthumb" style="height:140px;border-radius:14px;margin-bottom:16px;background:linear-gradient(135deg,${c.color}22,${c.color}11);font-size:60px">${c.emoji}</div>
+      <div class="row" style="gap:8px;margin-bottom:16px;flex-wrap:wrap">
+        <span class="pill" style="background:${c.color}1a;color:${c.color};border-color:transparent">${r.cat}</span>
+        <span class="pill warm"><span class="star">★</span> ${r.rating}</span>
+        <span class="pill">📍 도보 ${r.dist}분</span>
+        <span class="pill">💰 ${r.price}</span>
+      </div>
+      <div class="stack" style="gap:10px;margin-bottom:18px">
+        <div class="row"><span class="ic">🍽️</span><div><div class="muted" style="font-size:12px">메뉴</div><div style="font-weight:600">${r.menu}</div></div></div>
+        <div class="row"><span class="ic">🕐</span><div><div class="muted" style="font-size:12px">영업시간</div><div style="font-weight:600">${r.hours}</div></div></div>
+        <div class="row"><span class="ic">📞</span><div><div class="muted" style="font-size:12px">전화</div><div style="font-weight:600">${r.tel}</div></div></div>
+      </div>
+      <div class="row" style="gap:10px">
+        <button class="btn ghost" data-go="map" style="flex:1">지도에서 보기</button>
+        <button class="btn warm" id="rm-apply" style="flex:1">이 식당으로 밥약 신청</button>
+      </div>
+    </div></div>`);
+  $('#rm-apply').addEventListener('click',()=>{closeModal();toast('밥약 신청에서 선배를 선택해 주세요','🍚');go('request');});
+}
+
+/* ============================ MAP (P-08) ============================ */
+let mapCat='전체', showMe=false, openPin=null;
+function MapView(){
+  /*  실제 카카오맵 연동 시:
+      <script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=발급받은_JS_KEY"><\/script>
+      const map=new kakao.maps.Map(el,{center:new kakao.maps.LatLng(37.5895,127.0327),level:3});
+      각 식당 좌표로 kakao.maps.Marker 생성 후 클릭 이벤트에 팝업 연결.
+      아래는 키 없이도 동작하는 시각화용 목업 지도입니다. */
+  const cats=['전체',...CATS.map(c=>c.id)];
+  const filter=cats.map(c=>`<button class="fchip ${mapCat===c?'on':''}" data-mcat="${c}" type="button">${c==='전체'?'전체':catOf(c).emoji+' '+c}</button>`).join('');
+  const pins=REST.filter(r=>mapCat==='전체'||r.cat===mapCat).map(r=>{
+    const c=catOf(r.cat);
+    return `<div class="marker" data-pin="${r.id}" style="left:${r.x}%;top:${r.y}%">
+      <div class="pin" style="background:${c.color}"><span>${c.emoji}</span></div></div>`;
+  }).join('');
+  const mePin = showMe?`<div class="marker me" style="left:50%;top:88%"><div class="pin"><span>🙋</span></div></div>`:'';
+  let pop='';
+  if(openPin){const r=REST.find(x=>x.id===openPin);if(r){const c=catOf(r.cat);
+    pop=`<div class="mappop" style="left:${r.x}%;top:${r.y}%">
+      <div class="pn">${r.name}</div>
+      <div class="pm"><span style="color:${c.color}">●</span> ${r.cat} · <span class="star">★</span>${r.rating}</div>
+      <button class="btn ghost sm" data-pindetail="${r.id}" style="width:100%">상세보기</button></div>`;}}
+  return `
+  ${head('지도','고려대 주변 식당', `<button class="btn line sm" id="toggle-list" style="align-self:center">${icon('utensils')} 리스트로 보기</button>`)}
+  <div class="filterbar">${filter}</div>
+  <div class="mapwrap" id="mapwrap">
+    <div class="road h" style="top:38%"></div><div class="road h" style="top:74%"></div>
+    <div class="road v" style="left:43%"></div><div class="road v" style="left:64%"></div>
+    <div class="campus" style="left:6%;top:6%;width:26%;height:26%">고려대학교<br>정문 🐯</div>
+    <div class="campus" style="right:6%;bottom:8%;width:22%;height:20%">참살이길</div>
+    ${pins}${mePin}${pop}
+    <div class="map-tools">
+      <button id="map-me" title="내 위치">📍</button>
+      <button id="map-reset" title="초기화">🎯</button>
+    </div>
+  </div>
+  <div class="legend">${CATS.map(c=>`<span><span class="ldot" style="background:${c.color}"></span>${c.id}</span>`).join('')}</div>
+  <p class="hint" style="margin-top:10px">※ 실제 배포 시 카카오맵 JS API 키를 발급받아 연동하면 실시간 지도가 표시됩니다. (현재는 시각화용 목업)</p>`;
+}
+
+/* ============================ CALENDAR (P-09) ============================ */
+let calCursor=(()=>{const d=new Date();return {y:d.getFullYear(),m:d.getMonth()}})();
+let calMode='월간';
+function Calendar(){
+  const tabs=['월간','주간','일간'].map(t=>`<button class="${calMode===t?'on':''}" data-calmode="${t}">${t}</button>`).join('');
+  return `
+  ${head('캘린더','밥약 일정',`<button class="btn warm sm" id="cal-add" style="align-self:center">＋ 일정 추가</button>`)}
+  <div class="tabs" style="max-width:320px">${tabs}</div>
+  ${calMode==='월간'?monthView():calMode==='주간'?weekView():dayView()}`;
+}
+function apptsOn(dateStr){return S.appts.filter(a=>a.date===dateStr)}
+function monthView(){
+  const {y,m}=calCursor;
+  const first=new Date(y,m,1);const start=new Date(first);start.setDate(1-first.getDay());
+  const dows=['일','월','화','수','목','금','토'].map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  let cells='';const today=ymd(addDays(0));
+  for(let i=0;i<42;i++){
+    const d=new Date(start);d.setDate(start.getDate()+i);const ds=ymd(d);
+    const out=d.getMonth()!==m;const evs=apptsOn(ds);
+    const evHtml=evs.slice(0,3).map(e=>{
+      const cls=e.type==='personal'?'pers':(e.myRole==='선배'?'warm':'');
+      const label=e.type==='personal'?e.title:e.withName;
+      return `<div class="cal-ev ${cls}" data-ev="${e.id}">${e.time} ${label}</div>`;
+    }).join('');
+    cells+=`<div class="cal-cell ${out?'out':''} ${ds===today?'today':''}" data-day="${ds}"><div class="dn">${d.getDate()}</div>${evHtml}</div>`;
+  }
+  return `<div class="cal-head">
+      <button class="cal-nav" id="cal-prev">‹</button>
+      <div class="mtitle mono">${y}. ${String(m+1).padStart(2,'0')}</div>
+      <button class="cal-nav" id="cal-next">›</button>
+      <button class="btn line sm right" id="cal-today">오늘</button>
+    </div>
+    <div class="card pad">
+      <div class="calgrid">${dows}</div>
+      <div class="calgrid" style="margin-top:6px">${cells}</div>
+    </div>
+    <div class="legend" style="margin-top:14px">
+      <span><span class="ldot" style="background:var(--brand)"></span>후배로 참여</span>
+      <span><span class="ldot" style="background:var(--warm)"></span>선배로 참여</span>
+      <span><span class="ldot" style="background:#8B93A7"></span>개인 일정</span>
+      <span class="muted">· 날짜 칸을 누르면 일정을 추가할 수 있어요</span>
+    </div>`;
+}
+function weekView(){
+  const base=addDays(0);const start=new Date(base);start.setDate(base.getDate()-base.getDay());
+  let rows='';
+  for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const ds=ymd(d);
+    const evs=apptsOn(ds);
+    rows+=`<div class="listitem">
+      <div class="ic ${ds===ymd(base)?'brand':''}" style="flex-direction:column;font-size:13px">
+        <div style="font-size:11px;color:var(--muted)">${dowKR(ds)}</div><b>${d.getDate()}</b></div>
+      <div class="li-main">${evs.length?evs.map(e=>{
+        const label=e.type==='personal'?`${e.time} · ${e.title}${e.place?' · '+e.place:''}`:`${e.time} · ${e.withName} ${e.withRole} · ${e.rest}`;
+        return `<div class="t" data-ev="${e.id}" style="cursor:pointer">${label}</div>`;
+      }).join(''):'<div class="s">일정 없음</div>'}</div>
+    </div>`;}
+  return `<div class="card">${rows}</div>`;
+}
+function dayView(){
+  const ds=ymd(addDays(0));const evs=apptsOn(ds);
+  return `<div class="card pad">
+    <h3 style="margin:0 0 16px">${fmtDate(ds)}</h3>
+    ${evs.length?evs.map(e=>{
+      if(e.type==='personal'){
+        return `<div class="listitem" data-ev="${e.id}" style="cursor:pointer;border-radius:12px;border:1px solid var(--line-2);margin-bottom:8px">
+          <div class="ic">📌</div>
+          <div class="li-main"><div class="t">${e.title}</div><div class="s">${e.time}${e.place?' · '+e.place:''}</div></div>
+          <span class="pill">개인</span></div>`;
+      }
+      return `<div class="listitem" data-ev="${e.id}" style="cursor:pointer;border-radius:12px;border:1px solid var(--line-2);margin-bottom:8px">
+      <div class="ic ${e.myRole==='선배'?'warm':'brand'}">${catOf(e.cat).emoji}</div>
+      <div class="li-main"><div class="t">${e.withName} ${e.withRole}</div><div class="s">${e.time} · ${e.rest}</div></div>
+      <span class="pill good">확정</span></div>`;
+    }).join(''):'<div class="empty-state"><div class="e">☕</div><div class="t">오늘은 일정이 없어요</div><div>위의 ＋ 일정 추가 버튼으로 일정을 등록해 보세요</div></div>'}
+  </div>`;
+}
+function openApptModal(a){
+  const dn=dDayNum(a.date);
+  openModal(`<div class="modal"><div class="modal-head"><h3>밥약 상세</h3><button class="modal-x" data-close>×</button></div>
+    <div class="modal-body">
+      <div class="dday" style="padding:20px 22px;margin-bottom:18px">
+        <div class="k">${dn>=0?'다음 밥약까지':'지난 밥약'}</div>
+        <div class="big mono" style="font-size:38px">${dDayLabel(dn)}</div>
+        <div class="meta"><b>${a.withName}</b> ${a.withRole}</div>
+      </div>
+      <div class="stack" style="gap:12px">
+        <div class="row"><span class="ic">📅</span><div><div class="muted" style="font-size:12px">날짜·시간</div><div style="font-weight:600">${fmtDate(a.date)} ${a.time}</div></div></div>
+        <div class="row"><span class="ic">${catOf(a.cat).emoji}</span><div><div class="muted" style="font-size:12px">장소</div><div style="font-weight:600">${a.rest} · ${a.cat}</div></div></div>
+        <div class="row"><span class="ic">${icon('user')}</span><div><div class="muted" style="font-size:12px">상대</div><div style="font-weight:600">${a.withName} (${a.withRole})</div></div></div>
+      </div>
+      <div class="row" style="gap:10px;margin-top:20px">
+        <button class="btn line" id="ap-cancel" style="flex:1">밥약 취소</button>
+        <button class="btn" data-close style="flex:1">닫기</button>
+      </div>
+    </div></div>`);
+  $('#ap-cancel').addEventListener('click',()=>{
+    S.appts=S.appts.filter(x=>x.id!==a.id);save();closeModal();
+    toast(`${a.withName}님에게 취소 알림을 보냈어요`,'🗑️');render();
+  });
+}
+
+/* 개인 일정 추가 / 수정 (PRD F-05: 개인 일정 수동 추가) */
+function openAddEvent(opts){
+  opts=opts||{};const ev=opts.edit||null;
+  const dateVal=ev?ev.date:(opts.date||ymd(addDays(0)));
+  openModal(`<div class="modal"><div class="modal-head"><h3>${ev?'일정 수정':'일정 추가'}</h3><button class="modal-x" data-close>×</button></div>
+    <div class="modal-body">
+      <div class="field"><label for="ae-title">제목</label>
+        <input class="ctrl" id="ae-title" maxlength="40" placeholder="예: 동아리 모임, 스터디, 약속" value="${ev?ev.title.replace(/"/g,'&quot;'):''}" /></div>
+      <div class="grid g2" style="gap:12px">
+        <div class="field"><label for="ae-date">날짜</label><input class="ctrl" id="ae-date" type="date" value="${dateVal}" /></div>
+        <div class="field"><label for="ae-time">시간</label><input class="ctrl" id="ae-time" type="time" value="${ev?ev.time:'12:00'}" /></div>
+      </div>
+      <div class="field"><label for="ae-place">장소 <span class="muted" style="font-weight:500">(선택)</span></label>
+        <input class="ctrl" id="ae-place" maxlength="40" placeholder="예: 중앙도서관, 학생회관" value="${ev?(ev.place||'').replace(/"/g,'&quot;'):''}" /></div>
+      <div class="field"><label for="ae-memo">메모 <span class="muted" style="font-weight:500">(선택, 최대 100자)</span></label>
+        <textarea class="ctrl" id="ae-memo" maxlength="100" placeholder="기억할 내용을 적어두세요">${ev?(ev.memo||''):''}</textarea></div>
+      <button class="btn warm" id="ae-save" style="margin-top:6px">${ev?'수정 저장':'일정 추가하기'}</button>
+    </div></div>`);
+  $('#ae-save').addEventListener('click',()=>{
+    const title=$('#ae-title').value.trim();const date=$('#ae-date').value;
+    const time=$('#ae-time').value||'12:00';const place=$('#ae-place').value.trim();const memo=$('#ae-memo').value.trim();
+    if(!title){toast('일정 제목을 입력해 주세요','✏️');return;}
+    if(!date){toast('날짜를 선택해 주세요','📅');return;}
+    if(ev){Object.assign(ev,{title,date,time,place,memo});toast('일정을 수정했어요','✏️');}
+    else{S.appts.push({id:'p'+Date.now(),type:'personal',title,date,time,place,memo});toast('일정을 추가했어요','📌');}
+    save();closeModal();render();
+  });
+}
+function openPersonalModal(a){
+  const dn=dDayNum(a.date);
+  openModal(`<div class="modal"><div class="modal-head"><h3>개인 일정</h3><button class="modal-x" data-close>×</button></div>
+    <div class="modal-body">
+      <div class="dday empty" style="padding:20px 22px;margin-bottom:18px;background:linear-gradient(135deg,#5C6478,#828AA0)">
+        <div class="k">${dn>=0?'예정':'지난 일정'}</div>
+        <div class="big mono" style="font-size:38px">${dDayLabel(dn)}</div>
+        <div class="meta">📌 ${a.title}</div>
+      </div>
+      <div class="stack" style="gap:12px">
+        <div class="row"><span class="ic">📅</span><div><div class="muted" style="font-size:12px">날짜·시간</div><div style="font-weight:600">${fmtDate(a.date)} ${a.time}</div></div></div>
+        ${a.place?`<div class="row"><span class="ic">📍</span><div><div class="muted" style="font-size:12px">장소</div><div style="font-weight:600">${a.place}</div></div></div>`:''}
+        ${a.memo?`<div class="row"><span class="ic">💬</span><div><div class="muted" style="font-size:12px">메모</div><div style="font-weight:600">${a.memo}</div></div></div>`:''}
+      </div>
+      <div class="row" style="gap:10px;margin-top:20px">
+        <button class="btn line" id="pe-del" style="flex:1">삭제</button>
+        <button class="btn ghost" id="pe-edit" style="flex:1">수정</button>
+        <button class="btn" data-close style="flex:1">닫기</button>
+      </div>
+    </div></div>`);
+  $('#pe-edit').addEventListener('click',()=>{closeModal();openAddEvent({edit:a});});
+  $('#pe-del').addEventListener('click',()=>{
+    S.appts=S.appts.filter(x=>x.id!==a.id);save();closeModal();toast('일정을 삭제했어요','🗑️');render();
+  });
+}
+
+/* ============================ MYPAGE (P-10) ============================ */
+let myTab='이력';
+function MyPage(){
+  const u=S.user;
+  const asJunior=S.history.filter(h=>h.myRole==='후배').length;
+  const asSenior=S.history.filter(h=>h.myRole==='선배').length;
+  const tabs=['이력','후기','프로필'].map(t=>`<button class="${myTab===t?'on':''}" data-mytab="${t}">${t}</button>`).join('');
+  let body='';
+  if(myTab==='이력'){
+    body=`<div class="grid g2" style="margin-bottom:18px">
+      <div class="card stat"><div class="v brand mono">${asJunior}</div><div class="l">후배로서 밥약</div></div>
+      <div class="card stat"><div class="v warm mono">${asSenior}</div><div class="l">선배로서 밥약</div></div>
+    </div>
+    <div class="card">${S.history.map(h=>`<div class="listitem">
+      <div class="ic">${h.myRole==='선배'?'🧑‍🏫':'🧑‍🎓'}</div>
+      <div class="li-main"><div class="t">${h.withName}</div><div class="s">${h.rest} · ${fmtDate(h.date)} · ${h.myRole}로 참여</div></div>
+      ${h.reviewed?`<span class="pill good"><span class="star">★</span> ${h.starGiven}</span>`:`<button class="btn warm sm" data-review="${h.id}">후기 작성</button>`}
+    </div>`).join('')}</div>`;
+  }else if(myTab==='후기'){
+    const rv=S.history.filter(h=>h.reviewed);
+    body=rv.length?`<div class="card">${rv.map(h=>`<div class="listitem">
+      <div class="ic warm">${'★'.repeat(h.starGiven)}</div>
+      <div class="li-main"><div class="t">${h.rest}</div><div class="s">${h.withName}님과 · ${fmtDate(h.date)}</div></div>
+      <span class="pill warm">비공개</span></div>`).join('')}</div>`
+      :`<div class="card"><div class="empty-state"><div class="e">✍️</div><div class="t">작성한 후기가 없어요</div><div>이력 탭에서 지난 밥약의 후기를 남겨보세요</div></div></div>`;
+  }else{
+    body=`<div class="card pad">
+      <div class="row" style="gap:16px;margin-bottom:22px">
+        <div class="avatar" style="width:64px;height:64px;border-radius:18px;font-size:24px">${initials(u.name)}</div>
+        <div><div style="font-size:20px;font-weight:800">${u.name}</div><div class="muted">${u.studentId} · ${u.dept}</div></div>
+      </div>
+      <div class="field"><label>단과대학 / 학과</label><input class="ctrl" id="mp-dept" value="${u.dept}" /></div>
+      <div class="field"><label>역할</label><div class="filterbar" id="mp-role" style="margin-bottom:0">
+        ${['후배','선배','둘 다'].map(r=>`<button class="fchip ${u.role===r?'on':''}" data-mprole="${r}" type="button">${r}</button>`).join('')}</div></div>
+      <div class="field"><label>학교 이메일</label><input class="ctrl" value="${u.email}" disabled style="opacity:.6" /></div>
+      <button class="btn" id="mp-save" style="margin-top:6px">프로필 저장</button>
+    </div>
+    <button class="btn line" id="mp-logout" style="margin-top:14px;color:var(--bad)">${icon('logout')} 로그아웃</button>`;
+  }
+  return `${head('마이페이지',u.name+'님의 활동')}
+    <div class="tabs" style="max-width:360px">${tabs}</div>${body}`;
+}
+function openReviewModal(h){
+  let star=0;
+  openModal(`<div class="modal"><div class="modal-head"><h3>밥약 후기 작성</h3><button class="modal-x" data-close>×</button></div>
+    <div class="modal-body">
+      <p class="muted" style="margin:0 0 16px;font-size:13.5px">${h.withName}님과 ${h.rest}에서의 밥약은 어떠셨나요?</p>
+      <div class="field"><label>별점</label><div class="stars-input" id="rv-stars">${[1,2,3,4,5].map(i=>`<span data-s="${i}">★</span>`).join('')}</div></div>
+      <div class="field"><label for="rv-text">후기 <span class="muted" style="font-weight:500">(최대 300자, 본인만 조회)</span></label>
+        <textarea class="ctrl" id="rv-text" maxlength="300" placeholder="식당과 밥약에 대한 솔직한 후기를 남겨주세요" style="min-height:110px"></textarea></div>
+      <button class="btn warm" id="rv-save">후기 저장</button>
+    </div></div>`);
+  $('#rv-stars').addEventListener('click',e=>{const sp=e.target.closest('[data-s]');if(!sp)return;
+    star=+sp.dataset.s;[...$('#rv-stars').children].forEach((c,i)=>c.classList.toggle('on',i<star));});
+  $('#rv-save').addEventListener('click',()=>{
+    if(!star){toast('별점을 선택해 주세요','⭐');return;}
+    h.reviewed=true;h.starGiven=star;save();closeModal();
+    toast('후기가 저장되었어요. 식당 평점에 반영됩니다.','✍️');render();
+  });
+}
+
+/* ============================ WIRING ============================ */
+function wire(route){
+  // global: data-go navigation
+  document.querySelectorAll('[data-go]').forEach(el=>{
+    el.addEventListener('click',()=>go(el.dataset.go));
+  });
+  const lo=$('#logout');if(lo)lo.addEventListener('click',()=>{SESSION=null;Store.del('ku_bapyak_session_v2');toast('로그아웃되었습니다','👋');go('landing');});
+
+  if(route==='login')wireLogin();
+  if(route==='signup')wireSignup();
+  if(route==='home'){}
+  if(route==='request')wireRequest();
+  if(route==='notifications')wireNotifications();
+  if(route==='restaurants')wireRestaurants();
+  if(route==='map')wireMap();
+  if(route==='calendar')wireCalendar();
+  if(route==='mypage')wireMyPage();
+}
+
+function wireLogin(){
+  $('#li-go').addEventListener('click',()=>{
+    const id=$('#li-id').value.trim();const pw=$('#li-pw').value;
+    if(!/^\d{1,10}$/.test(id)){toast('학번은 숫자로 최대 10자리예요','🔢');return;}
+    if(!pw){toast('비밀번호를 입력해 주세요','🔒');return;}
+    if(!S.account){toast('가입된 계정이 없어요. 먼저 회원가입해 주세요','📝');go('signup');return;}
+    if(S.account.studentId!==id||S.account.password!==pw){toast('학번 또는 비밀번호가 일치하지 않아요','🔒');return;}
+    SESSION={studentId:id};saveSession();
+    toast(`${S.user.name}님, 환영합니다!`,'🍚');go('home');
+  });
+  $('#li-pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#li-go').click();});
+}
+
+function wireSignup(){
+  const id=$('#su-id'),pw=$('#su-pw'),pw2=$('#su-pw2'),email=$('#su-email');
+  id.addEventListener('input',()=>{const v=id.value;const h=$('#h-id');
+    if(!v){h.textContent='';h.className='hint';}
+    else if(/^\d{1,10}$/.test(v)){h.textContent='사용 가능한 학번 형식이에요';h.className='hint ok';}
+    else{h.textContent='학번은 숫자로 최대 10자리까지 입력할 수 있어요';h.className='hint err';}});
+  const checkPw=()=>{const h=$('#h-pw');const ok=/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(pw.value);
+    if(!pw.value){h.textContent='영문과 숫자를 포함해 8자 이상';h.className='hint';}
+    else{h.textContent=ok?'안전한 비밀번호예요':'영문+숫자 조합 8자 이상이어야 해요';h.className='hint '+(ok?'ok':'err');}
+    const h2=$('#h-pw2');if(pw2.value){const m=pw.value===pw2.value;h2.textContent=m?'비밀번호가 일치해요':'비밀번호가 일치하지 않아요';h2.className='hint '+(m?'ok':'err');}};
+  pw.addEventListener('input',checkPw);pw2.addEventListener('input',checkPw);
+  let role='후배';
+  $('#su-role').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(!b)return;
+    $('#su-role').querySelectorAll('.fchip').forEach(x=>x.classList.remove('on'));b.classList.add('on');role=b.dataset.role;});
+  let verified=false;
+  $('#su-verify').addEventListener('click',()=>{const v=email.value.trim();const h=$('#h-email');
+    if(/@korea\.ac\.kr$/.test(v)){verified=true;h.textContent='인증 메일을 보냈어요. (데모에서는 자동 인증됨 ✓)';h.className='hint ok';toast('학교 이메일 인증 완료','📧');}
+    else{verified=false;h.textContent='@korea.ac.kr 이메일만 인증할 수 있어요';h.className='hint err';}});
+  $('#su-go').addEventListener('click',()=>{
+    const name=$('#su-name').value.trim();const col=$('#su-col').value.trim();const dept=$('#su-dept').value.trim();
+    if(!/^\d{1,10}$/.test(id.value)){toast('학번은 숫자로 최대 10자리예요','🔢');return;}
+    if(!name){toast('이름을 입력해 주세요','🙂');return;}
+    if(!col){toast('단과대학을 입력해 주세요','🏫');return;}
+    if(!dept){toast('학과를 입력해 주세요','📚');return;}
+    if(!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(pw.value)){toast('비밀번호 조건을 확인해 주세요','🔒');return;}
+    if(pw.value!==pw2.value){toast('비밀번호가 일치하지 않아요','🔒');return;}
+    if(!verified){toast('학교 이메일 인증을 완료해 주세요','📧');return;}
+    S.user={studentId:id.value,name,dept,college:col,role,email:email.value.trim()};
+    S.account={studentId:id.value,password:pw.value};save();
+    SESSION={studentId:id.value};saveSession();
+    toast(`${name}님, 가입을 환영해요! 🎉`,'🐯');go('home');
+  });
+}
+
+function wireRequest(){
+  const list=$('#senior-list');const q=$('#senior-q');
+  const doSearch=()=>{const t=q.value.trim();
+    const res=SENIORS.filter(s=>!t||s.name.includes(t)||s.dept.includes(t)||s.college.includes(t));
+    list.innerHTML=res.length?res.map(seniorCard).join(''):`<div class="card" style="grid-column:1/-1"><div class="empty-state"><div class="e">🔍</div><div class="t">검색 결과가 없어요</div></div></div>`;
+  };
+  $('#senior-search').addEventListener('click',doSearch);
+  q.addEventListener('input',doSearch);
+  list.addEventListener('click',e=>{
+    const apply=e.target.closest('[data-apply]');const card=e.target.closest('[data-senior]');
+    const sid=(apply&&apply.dataset.apply)||(card&&card.dataset.senior);
+    if(sid){const s=SENIORS.find(x=>x.id===sid);if(s)openRequestForm(s);}
+  });
+}
+
+function wireNotifications(){
+  mainEl().addEventListener('click',e=>{
+    const ac=e.target.closest('[data-accept]');const rj=e.target.closest('[data-reject]');const rv=e.target.closest('[data-revise]');
+    if(ac){const r=S.requests.find(x=>x.id===ac.dataset.accept);if(r)openAcceptModal(r);}
+    if(rj){const r=S.requests.find(x=>x.id===rj.dataset.reject);if(r){r.status='거절';save();toast('신청을 거절했어요','✋');render();}}
+    if(rv){const r=S.requests.find(x=>x.id===rv.dataset.revise);if(r){r.status='반려';save();toast('날짜·식당 변경을 제안했어요. 후배에게 재협의 요청을 보냈어요.','🔁');render();}}
+  });
+}
+
+function wireRestaurants(){
+  document.querySelectorAll('[data-fkey]').forEach(bar=>{
+    bar.addEventListener('click',e=>{const b=e.target.closest('[data-fval]');if(!b)return;
+      restFilter[bar.dataset.fkey]=b.dataset.fval;render();});
+  });
+  $('#rest-grid')?.addEventListener('click',e=>{const c=e.target.closest('[data-rest]');if(!c)return;
+    const r=REST.find(x=>x.id===c.dataset.rest);if(r)openRestModal(r);});
+  $('#random-pick')?.addEventListener('click',()=>{const pool=filteredRest();
+    if(!pool.length){toast('조건에 맞는 식당이 없어요','😅');return;}
+    const r=pool[Math.floor(Math.random()*pool.length)];openRestModal(r);toast(`오늘의 추천: ${r.name}`,'🎲');});
+}
+
+function wireMap(){
+  document.querySelectorAll('[data-mcat]').forEach(b=>b.addEventListener('click',()=>{mapCat=b.dataset.mcat;openPin=null;render();}));
+  document.querySelectorAll('[data-pin]').forEach(p=>p.addEventListener('click',()=>{openPin=openPin===p.dataset.pin?null:p.dataset.pin;render();}));
+  $('#map-me')?.addEventListener('click',()=>{showMe=!showMe;render();if(showMe)toast('내 위치를 표시했어요 (GPS 데모)','📍');});
+  $('#map-reset')?.addEventListener('click',()=>{mapCat='전체';openPin=null;showMe=false;render();});
+  $('#toggle-list')?.addEventListener('click',()=>go('restaurants'));
+  document.querySelectorAll('[data-pindetail]').forEach(b=>b.addEventListener('click',()=>{
+    const r=REST.find(x=>x.id===b.dataset.pindetail);if(r)openRestModal(r);}));
+}
+
+function wireCalendar(){
+  document.querySelectorAll('[data-calmode]').forEach(b=>b.addEventListener('click',()=>{calMode=b.dataset.calmode;render();}));
+  $('#cal-prev')?.addEventListener('click',()=>{calCursor.m--;if(calCursor.m<0){calCursor.m=11;calCursor.y--;}render();});
+  $('#cal-next')?.addEventListener('click',()=>{calCursor.m++;if(calCursor.m>11){calCursor.m=0;calCursor.y++;}render();});
+  $('#cal-today')?.addEventListener('click',()=>{const d=new Date();calCursor={y:d.getFullYear(),m:d.getMonth()};render();});
+  $('#cal-add')?.addEventListener('click',()=>openAddEvent());
+  mainEl().addEventListener('click',e=>{
+    const ev=e.target.closest('[data-ev]');
+    if(ev){const a=S.appts.find(x=>x.id===ev.dataset.ev);
+      if(a){a.type==='personal'?openPersonalModal(a):openApptModal(a);}return;}
+    const day=e.target.closest('[data-day]');
+    if(day)openAddEvent({date:day.dataset.day});
+  });
+}
+
+function wireMyPage(){
+  document.querySelectorAll('[data-mytab]').forEach(b=>b.addEventListener('click',()=>{myTab=b.dataset.mytab;render();}));
+  mainEl().addEventListener('click',e=>{const rv=e.target.closest('[data-review]');if(!rv)return;
+    const h=S.history.find(x=>x.id===rv.dataset.review);if(h)openReviewModal(h);});
+  const roleBar=$('#mp-role');let nr=S.user.role;
+  roleBar?.addEventListener('click',e=>{const b=e.target.closest('[data-mprole]');if(!b)return;
+    roleBar.querySelectorAll('.fchip').forEach(x=>x.classList.remove('on'));b.classList.add('on');nr=b.dataset.mprole;});
+  $('#mp-save')?.addEventListener('click',()=>{S.user.dept=$('#mp-dept').value.trim()||S.user.dept;S.user.role=nr;save();toast('프로필을 저장했어요','💾');render();});
+  $('#mp-logout')?.addEventListener('click',()=>{SESSION=null;Store.del('ku_bapyak_session_v2');toast('로그아웃되었습니다','👋');go('landing');});
+}
+
+/* ============================ BOOT ============================ */
+if(!location.hash)location.hash = SESSION? '#/home':'#/landing';
+render();
+</script>
+</body>
+</html>
